@@ -80,6 +80,20 @@ def normalize_model_query(value):
 async def model_plan(text,p,baseline,state):
     """Optional real LLM interprets nuanced text. It cannot execute tools or confirm.
     Deterministic parsed constraints take precedence. Model receives no raw descriptions."""
+    # Fully parsed category-only requests need no speculative model filters.
+    filters=baseline['filters']
+    cuisine=filters.get('cuisine')
+    if (baseline['action']=='search' and baseline['quantity']==1 and cuisine
+            and set(filters)<= {'cuisine','total_limit'}):
+        aliases={cuisine.lower()}
+        if cuisine.lower()=='desserts':
+            aliases.update({'dessert','sweet','sweets'})
+        category='|'.join(re.escape(x) for x in sorted(aliases,key=len,reverse=True))
+        pattern=(rf"(?:a\s+|an\s+|some\s+|any\s+)?(?:{category})"
+                 r"(?:\s+(?:food|meal|dish|dishes))?"
+                 r"(?:\s+(?:under|below|within|less than|budget(?: of)?|up to|upto)\s*(?:\u20b9|rs\.?\s*)?\s*\d+)?[.!?]?")
+        if re.fullmatch(pattern,text.strip().lower()):
+            return baseline,0,'local'
     api_key=os.getenv('LLM_API_KEY');model=os.getenv('LLM_MODEL')
     if not api_key or not model:return baseline,0,'local'
     try:
