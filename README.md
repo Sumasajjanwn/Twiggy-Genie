@@ -30,12 +30,12 @@ Use Bengaluru / veg / peanut / ₹500 and enter: **order something spicy under 3
 
 ### Enable a real language model (recommended before live submission)
 
-Create a key at https://console.groq.com/keys. Store it only in your local gitignored `.env` or your hosting provider's secret environment variables. Use an available JSON-capable model from Groq's model list; e.g. `llama-3.3-70b-versatile` if available to your account.
+Create a key at https://console.groq.com/keys. Store it only in your local gitignored `.env` or your hosting provider's secret environment variables. Use an available JSON-capable model from Groq's model list; e.g. `openai/gpt-oss-20b` if available to your account.
 
 ```dotenv
 LLM_API_KEY=YOUR_PRIVATE_KEY
 LLM_BASE_URL=https://api.groq.com/openai/v1
-LLM_MODEL=llama-3.3-70b-versatile
+LLM_MODEL=openai/gpt-oss-20b
 ```
 
 The Python server calls the OpenAI-compatible chat completion endpoint; no key reaches browser or MCP output. The LLM plans language intent only, not permission. The deterministic planner preserves explicit constraints and falls back if the LLM is unavailable. Inspect the trace's planner metric to verify actual LLM use. With a provider configured, run `python verify.py --llm` to measure actual model performance (writes eval_results_llm.json); offline reported numbers are NOT provider performance. Configure current USD/million token pricing as `LLM_INPUT_COST` and `LLM_OUTPUT_COST` to estimate usage cost, otherwise model cost is reported as unknown (null).
@@ -116,10 +116,10 @@ POST /api/eval/token, /api/auth/signup, /api/auth/login, /api/auth/logout; GET &
 | G1 SSE and tool trace | Implemented, real tool event stream and reply segments |
 | G2 Preference memory | "My usual" retrieves latest actual order, rechecks current constraints |
 | G3 Tracking | SSE lifecycle changes, accelerated simulator |
-| Bonus: voice | Browser SpeechRecognition and speechSynthesis; browser permission/support dependent, not locally verified end-to-end |
-| Bonus: group order | Expiring/revocable scoped invite; API integration checks; web UI requires incognito browser validation |
-| Bonus: Hinglish/time | Limited keyword recognition with optional LLM for broader language, IST time-based cuisine suggestions; not fully evaluated |
-| Deployment | Docker/Render/Railway configs included; public deployment needs your hosting account |
+| Bonus: voice | Browser SpeechRecognition and speechSynthesis; browser permission/support dependent, voice input and output manually verified on the live deployment |
+| Bonus: group order | Expiring/revocable scoped invite; API integration checks; incognito guest cart synchronization and budget protection verified |
+| Bonus: Hinglish/time | Limited keyword recognition with optional LLM for broader language, IST time-based cuisine suggestions; Hinglish and time-based suggestions manually verified |
+| Deployment | Docker/Render/Railway configs included; live deployment verified on Render Free; hosting limitations documented below |
 
 ## Tests and measured results
 
