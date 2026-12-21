@@ -181,3 +181,50 @@ than inventing dishes or silently relaxing restrictions.
 
 Detailed results: eval_results_llm.json
 
+
+## Live Deployment and Final Verification
+
+- Live application: https://twiggy-genie-vcea.onrender.com
+- MCP endpoint: https://twiggy-genie-vcea.onrender.com/mcp
+- Health endpoint: https://twiggy-genie-vcea.onrender.com/api/health
+- GitHub: https://github.com/Sumasajjanwn/Twiggy-Genie
+
+### Verified Evaluation Results
+
+| Metric | Result |
+|---|---|
+| Local integration assertions | 54/54 |
+| Remote integration assertions | 47/47 |
+| Mandatory MCP tools | 8/8 |
+| Sample intents evaluated | 40 |
+| Successful intents | 36/40 |
+| Live task success | 90% |
+| Observed constraint violations | 0 |
+| Average tool calls | 4.58 |
+| Average live latency | 3449.69 ms |
+| Estimated latest LLM evaluation cost | USD 0.00060323 |
+
+The optimized application achieved 90% success in two consecutive
+live evaluations. Four requests could not be fulfilled because
+the required items were absent from the supplied catalogue.
+
+A deterministic route for fully parsed category-and-budget
+requests corrected an additional live evaluation failure.
+The original dataset and strict evaluation criteria were preserved.
+
+### Reproduction
+
+Run the following commands against the deployed application:
+
+python evals.py --base-url https://twiggy-genie-vcea.onrender.com --output live_eval_results.json
+
+See live_eval_results.json and live_eval_results_after_fix.json
+for the recorded before-and-after evaluation evidence.
+
+### Hosting Limitations
+
+The current deployment uses Render Free with SQLite.
+Cold starts and data loss on service restart are possible.
+One remote integration run experienced a connection interruption;
+a repeat run passed all 47 remote assertions.
+

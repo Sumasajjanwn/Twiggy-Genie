@@ -13,3 +13,15 @@ The challenge explicitly permits any AI tool, but the participant must understan
 Participant actions still required: personally run, read, explain and review all source; set own private LLM key; test actual LLM mode; create public GitHub repository after challenge unlock; deploy backend; validate public link and external MCP client; make genuine follow-up commits for actual changes; update this log with actual participant testing, findings and changes. No fabricated commits, screenshots or live verification.
 
 The user must only check competition declaration ("I built this myself and understand every line") after satisfying the competition's conditions and accurately disclosing AI contributions.
+
+## Deployment and Validation - 21 December 2026
+
+- Participant configured Groq and deployed the app to Render.
+- Participant published the source repository on GitHub.
+- ChatGPT assisted with planner normalization, Windows UTF-8
+  compatibility, budget hardening and category routing.
+- Participant applied the updates and executed local and remote tests.
+- Actual results: 54 local and 47 remote assertions passed.
+- Two final live evaluation runs achieved 90% task success
+  with zero observed constraint violations.
+
