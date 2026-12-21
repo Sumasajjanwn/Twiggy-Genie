@@ -228,3 +228,20 @@ Cold starts and data loss on service restart are possible.
 One remote integration run experienced a connection interruption;
 a repeat run passed all 47 remote assertions.
 
+
+## Live Browser Feature Verification
+
+Manually tested on the deployed application:
+
+- Voice input and spoken responses.
+- Hinglish ordering with budget, diet and spice constraints.
+- Shared group cart across separate browser windows.
+- Group cart budget violation rejected.
+- Time-based food recommendations.
+- Preference memory using confirmed order history.
+- Explicit confirmation required before reordering.
+- Live order updates through out-for-delivery.
+
+Remote integration tests also verified group invite revocation
+and restricted guest permissions.
+
