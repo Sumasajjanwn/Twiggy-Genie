@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twiggy Genie · Your AI food concierge</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><div class="logo">✦</div><div><b>twiggy<span>.</span></b><small>GENIE</small></div></div>
+<button id="newChat" class="primary wide">＋ New conversation</button>
+<div class="side-label">WORKSPACE</div>
+<button class="nav active" id="chatNav"><span>✦</span> Ask Genie</button>
+<button class="nav" id="ordersNav"><span>◷</span> My orders</button>
+<button class="nav" id="profileNav"><span>⚙</span> Preferences</button>
+<button class="nav" id="groupNav"><span>＋</span> Group order</button>
+<div class="sidebar-bottom"><div class="connected"><i></i> MCP connected</div><small>Powered by the Twiggy Commerce API</small><button class="nav" id="logout">Sign out</button></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">YOUR AI FOOD CONCIERGE</div><h1>Ask Genie</h1></div><button id="profileTop" class="profile-chip"><span class="avatar">G</span><span><strong id="city">Select location</strong><small id="diet">Set preferences</small></span><span>⌄</span></button></header>
+<section id="chat" class="chat">
+<div class="welcome" id="welcome"><div class="sparkle">✦</div><div class="eyebrow">FIND YOUR NEXT FAVOURITE</div><h2>What are you<br><em>craving today?</em></h2><p>Tell me what you like, your budget and how soon you need it. I'll find dishes that fit your preferences.</p>
+<div class="suggestions"><button data-prompt="Something spicy under ₹300, ready in 30 minutes">🌶️<span>Spicy & quick<small>Under ₹300 · 30 min</small></span>↗</button><button data-prompt="Find a high-rated vegetarian dinner under ₹350">🥗<span>Veg dinner<small>Great taste, great value</small></span>↗</button><button data-prompt="Find a dessert under ₹150">🍮<span>Something sweet<small>Under ₹150</small></span>↗</button><button data-prompt="Order my usual">↻<span>My usual<small>From past orders</small></span>↗</button></div>
+</div>
+<div id="messages" aria-live="polite"></div>
+</section>
+<div class="composer-wrap"><div class="quick"><span>Try:</span><button data-prompt="make it two">Make it two</button><button data-prompt="swap for something less spicy">Less spicy</button><button data-prompt="track my order">Track order</button></div><form id="composer"><button type="button" id="mic" class="icon-btn" title="Voice input">🎙</button><textarea id="input" rows="1" placeholder="Ask for anything delicious…"></textarea><button id="send" class="send" type="submit" title="Send">➤</button></form><div class="composer-footer"><span>Genie checks your dietary preferences before adding items.</span><button id="speak" type="button">🔈 Voice off</button></div></div>
+</main>
+<aside class="right">
+<div class="cart-title"><div><div class="eyebrow">REAL-TIME</div><h2>Your cart</h2></div><span id="count" class="count">0</span></div>
+<div id="cart" class="cart-empty"><div class="bag">▢</div><b>Nothing in your cart yet</b><p>Ask Genie to find your next meal.</p></div>
+<div id="cartSummary" class="cart-summary hidden"><div><span>Subtotal</span><b id="total">₹0</b></div><div><span>Estimated arrival</span><b id="eta">—</b></div><div class="budget-line"><span id="budgetLabel">Budget</span><span id="budgetUsed"></span></div><div class="bar"><i id="bar"></i></div><button id="confirm" class="primary wide" disabled>Review order</button><button id="clear" class="secondary wide">Clear cart</button></div>
+<div id="tracking" class="tracking hidden"><h3>Order tracker</h3><p id="orderId"></p><div id="steps"></div></div>
+<div class="safety"><div class="shield">✓</div><div><b>Ordering safeguards</b><p>Diet & allergen checks · Budget limits · Approval required</p></div></div>
+<div class="trace-head"><h3>Tool activity</h3><button id="clearTrace">Clear</button></div><div id="trace"><p class="muted">Tool calls appear here as Genie works.</p></div>
+</aside>
+</div>
+<dialog id="account"><form id="accountForm" method="dialog">
+<div class="modal-head"><div class="logo">✦</div><div><h2 id="modalTitle">Start with Genie</h2><p id="modalDesc">Set up your food preferences.</p></div></div>
+<div id="authTabs" class="tabs"><button type="button" data-mode="demo" class="selected">Try demo</button><button type="button" data-mode="signup">Sign up</button><button type="button" data-mode="login">Log in</button></div>
+<div id="credentials" class="hidden"><label>Email<input type="email" id="email" autocomplete="email" placeholder="you@example.com"></label><label>Password<input type="password" id="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></label></div>
+<div id="preferences"><div class="two"><label>City<select id="citySelect"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></label><label>Diet<select id="dietSelect"><option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option></select></label></div>
+<label>Delivery address<input id="address" placeholder="Street, area or demo address"></label><div class="two"><label>Latitude (optional)<input id="lat" type="number" step="any" placeholder="City centre used"></label><label>Longitude (optional)<input id="lng" type="number" step="any" placeholder="City centre used"></label></div>
+<label>Default budget (₹)<input id="budget" type="number" min="1" max="100000" value="500" required></label><label>Allergens</label><div id="allergens" class="allergens"></div><p class="muted">This prototype checks the dataset's allergen labels. Cross-contamination is not verified. Orders are simulated.</p></div>
+<p id="accountError" class="error" role="alert"></p><button class="primary wide" id="accountSubmit" type="submit">Start ordering</button><button type="button" id="closeAccount" class="secondary wide hidden">Close</button></form></dialog>
+<dialog id="orderDialog"><div class="modal-head"><div><h2>My orders</h2><p>Past and current simulated orders</p></div><button id="closeOrders" class="icon-btn">×</button></div><div id="orderList"></div></dialog>
+<dialog id="groupDialog"><div class="modal-head"><div><h2>Group order</h2><p>Friends can add safe dishes to your cart, not place orders.</p></div><button id="closeGroup" class="icon-btn">×</button></div><button id="inviteCreate" class="primary wide">Create one-hour invite</button><label>Invite link<input id="inviteLink" readonly placeholder="Create an invite first"></label><button id="inviteCopy" class="secondary wide">Copy link</button><button id="inviteRevoke" class="secondary wide">Revoke invite</button><p id="inviteStatus" class="muted"></p></dialog>
+<section id="guestPage" class="guest-page hidden"><div class="brand guest-brand"><div class="logo">✦</div><h2>twiggy. genie</h2></div><h1>Join a group order</h1><p class="muted">Choose from the host's eligible dishes. Only the host can approve and place the order.</p><form id="guestSearch"><input id="guestQuery" placeholder="Search dishes"><button class="primary" type="submit">Search</button></form><p id="guestStatus" role="status"></p><div id="guestDishes"></div></section>
+<script src="/static/app.js"></script></body></html>

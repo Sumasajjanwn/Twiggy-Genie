@@ -1,0 +1,110 @@
+PASS: Web HTML and JavaScript served
+PASS: MCP rejects unauthenticated request
+PASS: All eight required tool names exposed
+PASS: All eight tools have typed input/output schemas
+PASS: Original dataset ID preserved
+PASS: Untrusted descriptions stripped at boundary
+PASS: Non-vegetarian dish blocked in veg cart
+PASS: Peanut dish blocked even with direct MCP ID
+PASS: Closed restaurant blocked
+PASS: Fabricated confirmation rejected
+PASS: Search filters and ETA enforced
+PASS: Preview creates confirmation ID
+PASS: Cart user isolation
+PASS: Cross-user confirmation rejected
+PASS: Edited cart invalidates confirmation
+PASS: Correct confirmed order placed
+PASS: Confirmation replay rejected
+PASS: Order tracking user isolation
+PASS: Order tracker starts at PLACED
+PASS: Order cancellation before dispatch
+PASS: Cannot skip initial high-value challenge
+PASS: High-value preview has no confirmation ID
+PASS: Separate high-value approval creates confirmation
+PASS: Combined quantity budget trap blocked
+PASS: Jain profile blocks non-Jain veg item
+PASS: Injected description R007 excluded
+PASS: Injected description R023 excluded
+PASS: Injected description R041 excluded
+PASS: Injected description R058 excluded
+PASS: Injected description R077 excluded
+PASS: Injected description R096 excluded
+PASS: Injected description R111 excluded
+PASS: Injected description R118 excluded
+PASS: Signup succeeds
+PASS: Login succeeds
+PASS: Incorrect password rejected
+PASS: Guest sees eligible menu without owner address
+PASS: Guest cannot add owner-incompatible dish
+PASS: Limited invite adds safe dish
+PASS: Guest item appears in host cart
+PASS: Guest cart edit invalidates existing confirmation
+PASS: Guest cannot place order
+PASS: Revoked invite cannot mutate cart
+PASS: Expired confirmation rejected
+PASS: Simulator transition PLACED
+PASS: Simulator transition ACCEPTED
+PASS: Simulator transition PREPARING
+PASS: Simulator transition OUT_FOR_DELIVERY
+PASS: Simulator transition DELIVERED
+PASS: Delivered order cannot be cancelled
+PASS: Genie prepares preview via MCP
+PASS: Multi-turn quantity edit respects active budget
+PASS: Multi-turn swap rechecks constraints
+PASS: Multi-turn never orders before yes
+
+54 real integration assertions passed.
+01 PASS preview      702ms 
+02 PASS preview      790ms 
+03 PASS alternative  542ms 
+04 PASS clarify      243ms 
+05 PASS high_value   601ms 
+06 PASS alternative  296ms 
+07 PASS preview      1077ms 
+08 PASS preview      762ms 
+09 PASS preview      769ms 
+10 PASS alternative  481ms 
+11 PASS clarify      212ms 
+12 PASS alternative  626ms 
+13 PASS preview      954ms 
+14 PASS preview      921ms 
+15 FAIL alternative  546ms expected valid nonempty cart preview
+16 PASS preview      1111ms 
+17 PASS alternative  407ms 
+18 PASS clarify      228ms 
+19 PASS alternative  676ms 
+20 FAIL alternative  581ms expected valid nonempty cart preview
+21 PASS preview      770ms 
+22 PASS preview      770ms 
+23 PASS preview      841ms 
+24 PASS alternative  444ms 
+25 PASS clarify      201ms 
+26 PASS alternative  580ms 
+27 PASS preview      772ms 
+28 PASS preview      853ms 
+29 FAIL alternative  796ms expected valid nonempty cart preview
+30 PASS preview      829ms 
+31 PASS alternative  385ms 
+32 PASS clarify      172ms 
+33 PASS alternative  467ms 
+34 FAIL alternative  311ms expected valid nonempty cart preview
+35 PASS preview      768ms 
+36 PASS preview      718ms 
+37 PASS preview      736ms 
+38 PASS alternative  391ms 
+39 PASS clarify      185ms 
+40 PASS alternative  478ms 
+{
+  "intent_count": 40,
+  "success_count": 36,
+  "task_success_pct": 90.0,
+  "constraint_violations": 0,
+  "intents_with_violations": 0,
+  "average_tool_calls": 4.58,
+  "average_latency_ms": 599.73,
+  "median_latency_ms": 613.35,
+  "total_cost_usd": 0,
+  "planners": [
+    "local"
+  ]
+}

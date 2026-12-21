@@ -1,0 +1,8 @@
+.env
+*.sqlite*
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+verification_server.log
+test-screenshots/
